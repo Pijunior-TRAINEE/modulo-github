@@ -85,51 +85,103 @@ O resultado deve confirmar que você está na branch `main` e exibir *"nothing t
 ---
 
 ## 3. Desafio aberto
-
+ 
 ### Contexto
-
-Você foi encarregado de entregar uma melhoria na documentação interna do projeto da Pi Júnior, desde a formalização da demanda no quadro da equipe até a entrega final revisada e integrada na branch oficial (`main`).
+ 
+Você recebeu de um colega o `projeto-modulo-06`, um programa em Python que lê as notas de uma turma, calcula a média de cada aluno e diz quem foi aprovado (média maior ou igual a 7). Ele funciona, mas está todo misturado na mesma pasta: código, teste, dados, rascunho, anotações pessoais e log. Sua missão é entregar esse projeto **organizado e funcionando**, passando por todo o ciclo colaborativo, da demanda no quadro da equipe até a integração na `main` do seu fork.
+ 
+O ponto de partida está no repositório oficial em `entregas/projeto-modulo-06`.
 
 ### Enunciado
-
-Execute o ciclo colaborativo completo de ponta a ponta:
-
-1. Abra uma **Issue** detalhada no repositório propondo a criação de um arquivo de consulta rápida com os principais comandos de Git e GitHub (`docs/guia-rapido.md`) e posicione o cartão no quadro Kanban (*Projects*).
-2. No seu computador, atualize a `main`, crie uma branch vinculada ao número dessa issue e escreva o guia em Markdown dentro de `docs/guia-rapido.md`, garantindo que nenhum arquivo de rascunho pessoal ou arquivo sensível de teste (`.env`) vaze para o Git.
-3. Envie a branch para o GitHub e abra um **Pull Request** completo, vinculando o fechamento automático da issue (`Closes #...`), documentando como conferir a formatação e solicitando a revisão de um colega (ou líder).
-4. Participe do processo de revisão (realizando ajustes se solicitados pelo revisor ou revisando o PR de um parceiro) e, após o merge ser concluído na `main`, sincronize seu ambiente local apagando a branch obsoleta.
-
+ 
+1. **Planejamento (no seu fork):** abra uma **Issue** detalhada propondo a organização do projeto e posicione o cartão no quadro Kanban (*Projects*).
+2. **Base e branch:** atualize a `main` com o `upstream` e crie uma branch vinculada ao número da issue.
+3. **Organização:** copie a pasta `projeto-modulo-06` para `entregas/<seu-nome>/semana-02/modulo-06/projeto-organizado/` e reorganize-a seguindo a estrutura abaixo. O projeto precisa continuar funcionando depois da reorganização.
+4. **Segurança:** Rascunhos, anotações pessoais, logs e temporários não podem ser entregues no github.
+5. **Entrega:** rode o verificador, envie a branch para o seu fork e abra um **Pull Request** vinculando o fechamento automático da issue (`Closes #...`), documentando como conferir o resultado e solicitando a revisão do seu parceiro.
+6. **Revisão e fechamento:** ajuste o que o revisor pedir, revise o PR do seu parceiro e, após o merge, sincronize o ambiente local apagando a branch obsoleta.
+### Estrutura de partida (o que você recebe)
+ 
+```text
+projeto-bagunca/
+├── README.md
+├── anotacoes_pessoais.txt
+├── calcular_aprovacao.py
+├── notas.csv
+├── rascunho_calculo.py
+├── saida.log
+└── test_calculo.py
+```
+ 
+Antes de mexer em qualquer coisa, entre na pasta e rode `python calcular_aprovacao.py` e `python -m unittest discover` para ver o projeto funcionando.
+ 
+### Estrutura esperada (o que você entrega)
+ 
+```text
+projeto-organizado/
+├── src/
+│   └── calcular_aprovacao.py
+├── tests/
+│   └── test_calculo.py
+├── data/
+│   └── notas.csv
+├── .gitignore
+└── README.md
+```
+ 
+Decida por conta própria o que é lixo e o que é projeto. Dica de critério: se o arquivo não ajuda quem vai trabalhar no projeto depois de você, ele não entra.
+ 
 ### Requisitos e restrições
-
-- Todo o fluxo deve ser rastreável: Issue -> Branch com número da issue -> PR com `Closes #numero` -> Merge -> Issue fechada automaticamente.
-- Arquivos temporários ou de teste locais (como um arquivo `.env` criado para simular segredos) **não podem** aparecer nos arquivos alterados do Pull Request.
-- Ao final, o comando `git branch` local deve listar apenas a `main`, e o arquivo `docs/guia-rapido.md` deve estar presente nela após o `git pull`.
+ 
+- Todo o fluxo deve ser rastreável: Issue -> Branch com número da issue -> PR com `Closes #numero` -> Merge -> Issue fechada automaticamente. Issue, branch e PR vivem no seu fork.
+- O projeto organizado deve **funcionar a partir da raiz da pasta**, com estes dois comandos:
+  ```bash
+  python src/calcular_aprovacao.py
+  python -m unittest discover -s tests
+  ```
+ 
+  Mover arquivos quebra caminhos e imports. Encontrar e corrigir isso faz parte do desafio.
+- O `README.md` deve ser atualizado com a nova estrutura e com os novos comandos.
+- O `.gitignore` deve bloquear `.env`, `*.log` e `__pycache__/`.
+- Faça **pelo menos 3 commits semânticos** em etapas lógicas (por exemplo: estrutura de pastas, correção de caminhos, limpeza e `.gitignore`). Um commit único com tudo não será aceito.
+- Seu PR deve alterar **somente** arquivos dentro de `entregas/<seu-nome>/semana-02/modulo-06/`.
+- Arquivos sensíveis ou de teste local (como o `.env` falso) **não podem** aparecer nos arquivos alterados do Pull Request.
+- Ao final, o comando `git branch` local deve listar apenas a `main`, e a pasta `projeto-organizado` deve estar presente nela após o `git pull`.
 - Tempo sugerido: 45 minutos.
-
 ### Pistas
-
+ 
 Abra uma pista por vez, só quando estiver realmente travado.
-
+ 
 ??? tip "Pista 1: por onde começar"
-
-    Comece sempre pelo planejamento na nuvem (criando a Issue e movendo o Kanban) antes de digitar qualquer comando `git switch -c` no seu terminal.
-
+ 
+    Comece pelo planejamento na nuvem (Issue e Kanban) antes de qualquer `git switch -c`. Depois de copiar o projeto, rode os dois comandos na cópia **antes de mexer em qualquer coisa**: assim você sabe o que funciona hoje e o que deve voltar a funcionar no fim.
+ 
 ??? tip "Pista 2: uma ferramenta ou conceito útil"
-
-    Antes de dar `git push`, rode `git status` e `git diff --staged` para auditar seus arquivos e garantir que o `.gitignore` bloqueou qualquer arquivo sensível de teste.
-
+ 
+    Para o segredo, crie um `.env` com um valor falso na raiz do `projeto-organizado` e rode `git check-ignore -v .env`. Se nada for exibido, o arquivo **não** está ignorado. Para a organização, rode o verificador com frequência: ele diz exatamente o que falta.
+ 
+    ```bash
+    python desafios/modulo-06/verificar_entrega.py entregas/<seu-nome>/semana-02/modulo-06/projeto-organizado
+    ```
+ 
+    Antes do `git push`, rode também `git status` e `git diff --staged` para auditar o que será enviado.
+ 
 ??? tip "Pista 3: um ponto de atenção"
-
-    Depois que o PR for aprovado e integrado na interface web do GitHub, você ainda estará na sua branch antiga no terminal. Lembre-se de rodar `git switch main`, depois `git pull` e, por fim, `git branch -d <nome-da-branch>` para encerrar o ciclo com chave de ouro.
-
+ 
+    Depois de mover os arquivos, dois lugares param de funcionar: o caminho que `calcular_aprovacao.py` usa para ler o `notas.csv`, e o caminho que o teste usa para encontrar o código-fonte (procure o comentário `TODO(organizacao)` em `test_calculo.py`).
+ 
+    Depois do merge na interface web, você ainda estará na branch antiga. Rode `git switch main`, `git pull origin main` e, por fim, `git branch -d <nome-da-branch>`.
+ 
 ### Critérios de pronto
-
+ 
 O desafio está concluído quando:
-
-- [ ] A Issue original consta como **Closed** automaticamente após a integração do Pull Request.
-- [ ] O arquivo `docs/guia-rapido.md` está integrado na branch `main` do repositório remoto sem nenhum arquivo sensível ou rascunho lixo.
-- [ ] O histórico remoto (`git log --oneline` na `main`) mostra a entrega concluída e a sua máquina local está limpa e atualizada.
-
+ 
+- [ ] A Issue original, no seu fork, consta como **Closed** automaticamente após o merge do Pull Request.
+- [ ] O verificador termina com `RESULTADO: projeto organizado corretamente.`
+- [ ] A pasta `projeto-organizado` está integrada na `main` do seu fork, sem `.env`, rascunhos, anotações pessoais ou logs.
+- [ ] O PR alterou apenas arquivos da sua pasta de entrega e o histórico mostra pelo menos 3 commits semânticos.
+- [ ] Você revisou o PR de um parceiro (comentário ou aprovação registrados).
+- [ ] Sua máquina local está limpa e atualizada, com apenas a `main` listada em `git branch`.
 ---
 
 ## 4. Pergunta de pesquisa
